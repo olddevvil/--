@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدارس دارس القلم | بوابة التعليم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/daralqalam.png" alt="شعار مدارس دار القلم">
+      <div>
+        <h1>مدارس دار القلم</h1>
+        <p>بوابة التعليم الإلكتروني</p>
+      </div>
+    </div>
+    <img class="partner-logo" src="assets/integrated-development.png" alt="شعار التنمية المتكاملة">
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">بوابة الطالب والمعلم</span>
+        <h2>كل ما تحتاجه دراسيًا في مكان واحد</h2>
+        <p>كتب المرحلة الثانوية، والملخصات، وأوراق العمل ضمن بوابة مدرسية سهلة الاستخدام.</p>
+        <button class="primary" onclick="openLogin()">الدخول إلى البوابة</button>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">📚</div>
+        <h3>المسار العام</h3>
+        <p>أولى ثانوي • ثاني ثانوي • ثالث ثانوي</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <article>
+        <div>📖</div>
+        <h3>كتب الطلاب</h3>
+        <p>قسم مخصص للكتب الدراسية حسب الصف والفصل.</p>
+      </article>
+      <article>
+        <div>📝</div>
+        <h3>ملخصات وأوراق عمل</h3>
+        <p>مواد المعلمين التعليمية في قسم خاص ومحمي.</p>
+      </article>
+      <article>
+        <div>🔐</div>
+        <h3>دخول منفصل</h3>
+        <p>الطلاب يدخلون برمز TALB والمعلمون برمز DARQLM.</p>
+      </article>
+    </section>
+
+    <section class="login-section" id="loginSection">
+      <div class="login-box">
+        <span class="small-title">بوابة الدخول</span>
+        <h2>اختر نوع الدخول</h2>
+        <p>أدخل رمز الدخول للوصول إلى القسم المناسب.</p>
+        <div class="input-wrap">
+          <input id="accessCode" type="password" placeholder="رمز الدخول" autocomplete="off">
+          <button onclick="login()">دخول</button>
+        </div>
+        <div id="loginMessage" class="message"></div>
+        <div class="codes">
+          <span>الطلاب: <b>TALB</b></span>
+          <span>المعلمون: <b>DARQLM</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal hidden" id="studentPortal">
+      <div class="portal-head">
+        <div>
+          <span class="small-title">قسم الطلاب</span>
+          <h2>كتب المرحلة الثانوية — المسار العام</h2>
+        </div>
+        <button class="ghost" onclick="logout()">تسجيل خروج</button>
+      </div>
+
+      <div class="grades">
+        <article class="grade">
+          <h3>أولى ثانوي</h3>
+          <p>كتب الفصلين الدراسيين</p>
+          <div class="book-list" id="grade1"></div>
+        </article>
+        <article class="grade">
+          <h3>ثاني ثانوي</h3>
+          <p>كتب الفصلين الدراسيين</p>
+          <div class="book-list" id="grade2"></div>
+        </article>
+        <article class="grade">
+          <h3>ثالث ثانوي</h3>
+          <p>كتب الفصلين الدراسيين</p>
+          <div class="book-list" id="grade3"></div>
+        </article>
+      </div>
+      <div class="notice">ضع ملفات PDF داخل مجلد <b>books</b> ثم حدّث أسماء الملفات في ملف <b>script.js</b>.</div>
+    </section>
+
+    <section class="portal hidden" id="teacherPortal">
+      <div class="portal-head">
+        <div>
+          <span class="small-title">قسم المعلمين</span>
+          <h2>الملخصات وأوراق العمل</h2>
+        </div>
+        <button class="ghost" onclick="logout()">تسجيل خروج</button>
+      </div>
+
+      <div class="teacher-grid">
+        <article class="teacher-card">
+          <h3>ملخصات دراسية</h3>
+          <div id="summaries"></div>
+        </article>
+        <article class="teacher-card">
+          <h3>أوراق عمل</h3>
+          <div id="worksheets"></div>
+        </article>
+      </div>
+      <div class="notice">سيتم إضافة أسماء المعلمين وأقسامهم بعد تزويدي بالأسماء والمواد.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© مدارس دار القلم — بوابة التعليم الإلكتروني</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
